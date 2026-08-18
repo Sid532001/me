@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidhant Suman — Build Zone | SDE-2 @ HP Inc</title>
+  <meta name="description" content="Sidhant Suman — Software Engineer 2 at HP Inc. Distributed systems expert building platforms handling 40M+ workflows/day and 87K req/sec." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gamification.css" />
+</head>
+<body class="loading">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor">🪖</div>
+  <div id="cursor-ring"></div>
+
+  <!-- THREE.js Canvas -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Grid Background -->
+  <div class="grid-bg"></div>
+
+  <!-- ==============================
+       LEVEL-UP OVERLAY
+  =============================== -->
+  <div id="levelup-overlay">
+    <div class="levelup-card">
+      <div class="levelup-pre">// RANK INCREASED</div>
+      <div id="levelup-level">⬆️ LEVEL 2</div>
+      <div id="levelup-title">APPRENTICE BUILDER</div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       QUEST BOARD (floating left panel)
+  =============================== -->
+  <button id="quest-board-toggle">📋 QUESTS</button>
+  <div id="quest-panel">
+    <div class="quest-panel-header">📋 QUEST BOARD</div>
+    <div class="quest-panel-sub">
+      <span>Complete quests to level up</span>
+      <span><span id="quest-counter">0</span>/7 done</span>
+    </div>
+
+    <div class="quest-card" id="quest-q_blueprint">
+      <div class="quest-header">
+        <span class="quest-check">🔒</span>
+        <span class="quest-name">📋 The First Blueprint</span>
+      </div>
+      <div class="quest-desc">Read the Engineer Spec Sheet</div>
+      <div class="quest-xp">REWARD: +10 XP</div>
+    </div>
+
+    <div class="quest-card" id="quest-q_throughput">
+      <div class="quest-header">
+        <span class="quest-check">🔒</span>
+        <span class="quest-name">⚡ Throughput God</span>
+      </div>
+      <div class="quest-desc">Discover the 87K req/sec stat in Trophy Room</div>
+      <div class="quest-xp">REWARD: +15 XP · ⚡ Badge</div>
+    </div>
+
+    <div class="quest-card" id="quest-q_toolbox">
+      <div class="quest-header">
+        <span class="quest-check">🔒</span>
+        <span class="quest-name">🧰 Full Loadout</span>
+      </div>
+      <div class="quest-desc">Open all 7 toolbox drawers</div>
+      <div class="quest-xp">REWARD: +20 XP</div>
+    </div>
+
+    <div class="quest-card" id="quest-q_boss">
+      <div class="quest-header">
+        <span class="quest-check">🔒</span>
+        <span class="quest-name">🐛 Bug Slayer</span>
+      </div>
+      <div class="quest-desc">Defeat the Production Bug boss battle</div>
+      <div class="quest-xp">REWARD: +30 XP · 🐛 Badge</div>
+    </div>
+
+    <div class="quest-card" id="quest-q_relics">
+      <div class="quest-header">
+        <span class="quest-check">🔒</span>
+        <span class="quest-name">🔍 Relic Hunter</span>
+      </div>
+      <div class="quest-desc">Find 6 hidden relics scattered around the site</div>
+      <div class="quest-xp">REWARD: +20 XP · 🔍 Badge</div>
+    </div>
+
+    <div class="quest-card" id="quest-q_konami">
+      <div class="quest-header">
+        <span class="quest-check">🔒</span>
+        <span class="quest-name">🕹️ Retro Gamer</span>
+      </div>
+      <div class="quest-desc">Enter the Konami Code: ↑↑↓↓←→←→BA</div>
+      <div class="quest-xp">REWARD: +15 XP · 🕹️ Badge</div>
+    </div>
+
+    <div class="quest-card" id="quest-q_contact">
+      <div class="quest-header">
+        <span class="quest-check">🔒</span>
+        <span class="quest-name">📨 Work Order Filed</span>
+      </div>
+      <div class="quest-desc">Submit the contact form to hire Sidhant</div>
+      <div class="quest-xp">REWARD: +25 XP</div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       RELIC TRACKER (bottom center)
+  =============================== -->
+  <div id="relic-tracker">
+    <span class="relic-tracker-label">🔍 RELICS</span>
+    <span id="relic-count">0/12</span>
+    <div class="relic-slots">
+      <div class="relic-slot" id="relic-slot-r1">🔩</div>
+      <div class="relic-slot" id="relic-slot-r2">☕</div>
+      <div class="relic-slot" id="relic-slot-r3">📋</div>
+      <div class="relic-slot" id="relic-slot-r4">⚡</div>
+      <div class="relic-slot" id="relic-slot-r5">🎩</div>
+      <div class="relic-slot" id="relic-slot-r6">🔭</div>
+      <div class="relic-slot" id="relic-slot-r7">🌊</div>
+      <div class="relic-slot" id="relic-slot-r8">🐛</div>
+      <div class="relic-slot" id="relic-slot-r9">🏗️</div>
+      <div class="relic-slot" id="relic-slot-r10">⭐</div>
+      <div class="relic-slot" id="relic-slot-r11">🗝️</div>
+      <div class="relic-slot" id="relic-slot-r12">🔮</div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       ZONE 0 — LOADING GATE
+  =============================== -->
+  <div id="loading-screen">
+    <div class="loading-warning">CAUTION — ACTIVE CONSTRUCTION ZONE</div>
+
+    <div class="loading-gate-arch">
+      <div class="gate-left"></div>
+      <div class="gate-right"></div>
+      <div class="gate-top"><span class="gate-sign">⚠ ENTERING BUILD ZONE ⚠</span></div>
+    </div>
+
+    <div class="loading-title">
+      <div class="lt-line1">SIDHANT'S</div>
+      <div class="lt-line2">BUILD ZONE</div>
+    </div>
+    <div class="loading-subtitle">Distributed Systems Champion · SDE-2</div>
+
+    <div class="loading-bar-container">
+      <div class="loading-bar-label"><span id="loading-percent">0%</span> — SYSTEMS INITIALIZING</div>
+      <div class="loading-bar-track" id="loading-bar-track">
+        <div class="loading-bar-fill" id="loading-bar"></div>
+      </div>
+    </div>
+    <div class="loading-tasks" id="loading-task-text">⚙ Booting distributed systems...</div>
+  </div>
+
+  <!-- ==============================
+       NAV
+  =============================== -->
+  <nav id="nav">
+    <a href="#zone-hero" class="nav-logo">🏗️ BUILD.ZONE</a>
+    <ul class="nav-links">
+      <li><a href="#zone-blueprint">[ SPEC ]</a></li>
+      <li><a href="#zone-dist-systems">[ DIST ]</a></li>
+      <li><a href="#zone-live-ops">[ LIVE OPS ]</a></li>
+      <li><a href="#zone-experience">[ BUILDS ]</a></li>
+      <li><a href="#zone-boss-battle">[ BOSS ]</a></li>
+      <li><a href="#zone-skills">[ TOOLBOX ]</a></li>
+      <li><a href="#zone-terminal">[ TERMINAL ]</a></li>
+      <li><a href="#zone-trophies">[ TROPHIES ]</a></li>
+      <li><a href="#zone-contact">[ HIRE ME ]</a></li>
+    </ul>
+    <button id="sound-toggle" title="Sound OFF — click to enable">🔇</button>
+  </nav>
+
+  <!-- ==============================
+       HUD SIDEBAR
+  =============================== -->
+  <div id="hud">
+    <div class="hud-panel">
+      <div class="hud-label">🎮 ENGINEER</div>
+      <div class="hud-value">SIDHANT</div>
+      <div class="hud-sub">SDE-2 · HP INC</div>
+      <!-- Level Display -->
+      <div class="hud-level-row" style="margin-top:10px">
+        <span id="hud-level-num" style="font-family:var(--font-heading);font-size:11px;color:var(--text-muted);">LVL 1</span>
+        <span id="hud-level-title" style="font-family:var(--font-heading);font-size:10px;font-weight:700;color:#737B94;">ROOKIE</span>
+      </div>
+      <div class="hud-level-bar"><div id="hud-level-xp-fill"></div></div>
+      <div class="hud-label" style="margin-top:10px">ZONE PROGRESS</div>
+      <div class="hud-xp-bar"><div class="hud-xp-fill" id="hud-xp"></div></div>
+      <div class="hud-zone" id="hud-zone-name">ZONE: HERO</div>
+    </div>
+    <div class="hud-panel">
+      <div class="hud-label">🏆 ACHIEVEMENTS</div>
+      <div class="hud-badges">
+        <div class="hud-badge" id="badge-0" title="Workflow Wizard">⚙️</div>
+        <div class="hud-badge" id="badge-1" title="Throughput Beast">⚡</div>
+        <div class="hud-badge" id="badge-2" title="Zero Downtime">🛡️</div>
+        <div class="hud-badge" id="badge-3" title="Sys Architect">🏛️</div>
+        <div class="hud-badge" id="badge-4" title="AI Engineer">🤖</div>
+        <div class="hud-badge" id="badge-5" title="Full Explorer">🗺️</div>
+        <div class="hud-badge" id="badge-6" title="Bug Slayer">🐛</div>
+        <div class="hud-badge" id="badge-7" title="Relic Hunter">🔍</div>
+        <div class="hud-badge" id="badge-8" title="Retro Gamer">🕹️</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast -->
+  <div id="achievement-toast">
+    <div class="toast-icon" id="toast-icon">🏆</div>
+    <div class="toast-content">
+      <div class="toast-label">🔓 ACHIEVEMENT UNLOCKED</div>
+      <div class="toast-title" id="toast-title">Badge Name</div>
+      <div class="toast-desc" id="toast-desc">Description here</div>
+    </div>
+  </div>
+
+  <!-- Easter Egg -->
+  <div id="easter-egg-overlay">
+    <div class="easter-egg-content">
+      <span class="easter-emoji">🪖</span>
+      <div class="easter-title">CAN WE BUILD IT?</div>
+      <div class="easter-desc">YES WE CAN! 🔨⚒️🔩</div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:2px;margin-top:8px;">
+        ↑↑↓↓←→←→BA — KONAMI CODE ACTIVATED
+      </div>
+      <button class="btn btn-primary" onclick="document.getElementById('easter-egg-overlay').classList.remove('show')" style="margin-top:24px">
+        BACK TO WORK 🔧
+      </button>
+    </div>
+  </div>
+
+  <!-- ==============================
+       MAIN CONTENT
+  =============================== -->
+  <main>
+
+    <!-- ==============================
+         ZONE 1 — HERO
+    =============================== -->
+    <section id="zone-hero">
+      <div class="hero-bg-scaffold">
+        <div class="scaffold-line"></div>
+        <div class="scaffold-line"></div>
+        <div class="scaffold-line"></div>
+        <div class="scaffold-line"></div>
+        <div class="scaffold-h"></div>
+        <div class="scaffold-h"></div>
+        <div class="scaffold-h"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            AVAILABLE FOR OPPORTUNITIES
+          </div>
+
+          <h1 class="hero-name">
+            <span class="line1">SIDHANT</span>
+            <span class="line2">SUMAN</span>
+          </h1>
+
+          <div class="hero-role">Software Engineer 2</div>
+          <div class="hero-company">Currently building at <span>HP Inc</span> · Bengaluru · 3+ Years</div>
+
+          <p class="hero-desc">
+            I build distributed systems that handle <strong>real scale</strong>.
+            <strong>40M+ workflows/day</strong>, <strong>87K req/sec</strong> peaks,
+            <strong>99.9% completion rate</strong> — powered by Go, Java, Temporal, Kafka, and Kubernetes.
+            This is my active construction yard.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#zone-contact" class="btn btn-primary">🔨 HIRE ME</a>
+            <a href="Sidhant_Suman_SDE_2_CV.pdf" download class="btn btn-secondary">📋 DOWNLOAD CV</a>
+            <a href="#zone-boss-battle" class="btn btn-ghost">🐛 FIGHT THE BUG</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value">40M+</div>
+              <div class="hero-stat-label">Workflows/Day</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">87K</div>
+              <div class="hero-stat-label">Peak Req/Sec</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">250+</div>
+              <div class="hero-stat-label">Microservices</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">99.9%</div>
+              <div class="hero-stat-label">Uptime</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOB CHARACTER -->
+        <div class="hero-bob" id="bob-character">
+          <div class="bob-speech-bubble" id="bob-speech">Can we build it? YES WE CAN! 🏗️</div>
+          <div class="bob-svg-wrap">
+            <svg viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="120" cy="80" rx="62" ry="18" fill="#FF6B00" opacity="0.9"/>
+              <rect x="60" y="68" width="120" height="16" rx="8" fill="#FF6B00"/>
+              <ellipse cx="120" cy="65" rx="48" ry="35" fill="#FFD700"/>
+              <ellipse cx="120" cy="55" rx="36" ry="26" fill="#FFF176"/>
+              <ellipse cx="120" cy="80" rx="62" ry="8" fill="none" stroke="#FF6B00" stroke-width="2" opacity="0.6"/>
+              <circle cx="120" cy="55" r="8" fill="#FF6B00" opacity="0.8"/>
+              <circle cx="120" cy="55" r="4" fill="#FFD700"/>
+              <ellipse cx="120" cy="115" rx="38" ry="42" fill="#FDDCB5"/>
+              <circle cx="106" cy="108" r="6" fill="white"/>
+              <circle cx="134" cy="108" r="6" fill="white"/>
+              <circle cx="108" cy="109" r="3.5" fill="#1a1a2e"/>
+              <circle cx="136" cy="109" r="3.5" fill="#1a1a2e"/>
+              <circle cx="109" cy="107" r="1.2" fill="white"/>
+              <circle cx="137" cy="107" r="1.2" fill="white"/>
+              <path d="M100 101 Q106 97 112 101" stroke="#8B5E3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M128 101 Q134 97 140 101" stroke="#8B5E3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M106 127 Q120 138 134 127" stroke="#8B5E3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="98" cy="124" rx="8" ry="5" fill="#FFAAAA" opacity="0.5"/>
+              <ellipse cx="142" cy="124" rx="8" ry="5" fill="#FFAAAA" opacity="0.5"/>
+              <rect x="108" y="152" width="24" height="18" rx="4" fill="#FDDCB5"/>
+              <rect x="72" y="168" width="96" height="90" rx="16" fill="#0066CC"/>
+              <rect x="96" y="166" width="48" height="56" rx="10" fill="#0A84FF"/>
+              <rect x="104" y="178" width="32" height="20" rx="6" fill="#0066CC" opacity="0.7"/>
+              <text x="120" y="195" font-size="10" text-anchor="middle" fill="#FFD700" font-weight="bold">HP</text>
+              <circle cx="98" cy="174" r="4" fill="#FFD700"/>
+              <circle cx="142" cy="174" r="4" fill="#FFD700"/>
+              <rect x="38" y="170" width="36" height="22" rx="11" fill="#0066CC" transform="rotate(25 56 181)"/>
+              <ellipse cx="38" cy="206" rx="14" ry="16" fill="#FDDCB5"/>
+              <rect x="166" y="165" width="36" height="22" rx="11" fill="#0066CC" transform="rotate(-30 184 176)"/>
+              <ellipse cx="198" cy="155" rx="14" ry="16" fill="#FDDCB5"/>
+              <rect x="82" y="248" width="34" height="50" rx="12" fill="#1a3a5c"/>
+              <rect x="124" y="248" width="34" height="50" rx="12" fill="#1a3a5c"/>
+              <ellipse cx="99" cy="298" rx="22" ry="12" fill="#2a2a2a"/>
+              <ellipse cx="141" cy="298" rx="22" ry="12" fill="#2a2a2a"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <div class="scroll-hint-text">SCROLL TO EXPLORE · CLICK BOB TO CHAT · ↑↑↓↓←→←→BA FOR SURPRISE</div>
+        <div class="scroll-hint-arrow">▼</div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 2 — SPEC SHEET
+    =============================== -->
+    <section id="zone-blueprint">
+      <div class="blueprint-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 02 — BLUEPRINT ROOM</div>
+          <h2 class="section-title">Engineer <span>Spec Sheet</span></h2>
+        </div>
+
+        <div class="blueprint-paper reveal">
+          <div class="blueprint-corner tl"></div>
+          <div class="blueprint-corner tr"></div>
+          <div class="blueprint-corner bl"></div>
+          <div class="blueprint-corner br"></div>
+
+          <div class="blueprint-title">ENGINEER SPEC SHEET — REV 3.0</div>
+          <div class="blueprint-rev">DOC: SS-SDE2-2025 · CLASSIFICATION: PUBLIC · STATUS: ACTIVE</div>
+
+          <div class="blueprint-grid">
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">FULL NAME</div>
+              <div class="blueprint-field-value">SIDHANT SUMAN</div>
+            </div>
+            <div class="blueprint-field highlight">
+              <div class="blueprint-field-label">CURRENT RANK</div>
+              <div class="blueprint-field-value">SOFTWARE ENGINEER 2 · ACTIVE</div>
+            </div>
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">MANUFACTURER / EDU</div>
+              <div class="blueprint-field-value">SRM INSTITUTE · CGPA 9.46/10</div>
+            </div>
+            <div class="blueprint-field highlight">
+              <div class="blueprint-field-label">CURRENT DEPLOYMENT</div>
+              <div class="blueprint-field-value">HP INC · BENGALURU, INDIA</div>
+            </div>
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">OPERATIONAL SINCE</div>
+              <div class="blueprint-field-value">FEB 2023 · 3+ YEARS</div>
+            </div>
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">SYSTEM UPTIME</div>
+              <div class="blueprint-field-value">99.9% · ZERO DATA LOSS</div>
+            </div>
+            <div class="blueprint-divider"></div>
+            <div class="blueprint-field full">
+              <div class="blueprint-field-label">PRIMARY SPECIALIZATION</div>
+              <div class="blueprint-field-value" style="font-size:15px;color:var(--text-primary);font-weight:600;line-height:1.7;">
+                Distributed Systems · Workflow Orchestration · Event-Driven Architecture · Cloud-Native Platforms
+              </div>
+            </div>
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">PEAK THROUGHPUT</div>
+              <div class="blueprint-field-value" style="color:var(--orange-light)">87,000 REQ / SEC</div>
+            </div>
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">DAILY OPERATIONS</div>
+              <div class="blueprint-field-value" style="color:var(--orange-light)">40M+ WORKFLOWS</div>
+            </div>
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">SERVICES POWERED</div>
+              <div class="blueprint-field-value">250+ MICROSERVICES</div>
+            </div>
+            <div class="blueprint-field">
+              <div class="blueprint-field-label">TEAMS ENABLED</div>
+              <div class="blueprint-field-value">20+ ENGINEERING TEAMS</div>
+            </div>
+            <div class="blueprint-divider"></div>
+            <div class="blueprint-field full">
+              <div class="blueprint-field-label">CONTACT</div>
+              <div class="blueprint-field-value" style="font-size:14px;color:var(--text-secondary);font-family:var(--font-mono);line-height:1.8;">
+                📧 sidsum53@gmail.com &nbsp;·&nbsp; 📱 +91-9939015230 &nbsp;·&nbsp;
+                💼 linkedin.com/in/sidsum53 &nbsp;·&nbsp; 🐙 github.com/sidsum53
+              </div>
+            </div>
+          </div>
+          <div class="blueprint-stamp" style="cursor:pointer" title="Hidden relic here!">APPROVED ✓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 3 — DISTRIBUTED SYSTEMS
+    =============================== -->
+    <section id="zone-dist-systems">
+      <div class="dist-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 03 — SPECIALIST ZONE</div>
+          <h2 class="section-title">Distributed Systems <span>Champion</span></h2>
+          <p class="section-subtitle">3+ years designing and operating systems at HP Inc that handle real enterprise scale.</p>
+        </div>
+
+        <div class="dist-hero-banner reveal">
+          <div>
+            <div class="dist-banner-label">// MY SUPERPOWER</div>
+            <div class="dist-banner-title">Building Systems That<br/><span>Don't Break Under Pressure</span></div>
+            <div class="dist-banner-desc">
+              I specialize in <strong>high-throughput, fault-tolerant distributed systems</strong> — the kind that
+              handle <strong>40M+ operations per day</strong>, survive node failures, auto-recover, and maintain
+              <strong>99.9% completion rates</strong> even during chaos.
+            </div>
+          </div>
+          <div class="dist-stats-grid">
+            <div class="dist-stat-item">
+              <div class="dist-stat-num">40M+</div>
+              <div class="dist-stat-label">Workflows orchestrated daily via Temporal</div>
+            </div>
+            <div class="dist-stat-item">
+              <div class="dist-stat-num">87K/s</div>
+              <div class="dist-stat-label">Peak requests/sec with P99 &lt; 20ms</div>
+            </div>
+            <div class="dist-stat-item">
+              <div class="dist-stat-num">25K+</div>
+              <div class="dist-stat-label">Req/sec event processing (LETS)</div>
+            </div>
+            <div class="dist-stat-item">
+              <div class="dist-stat-num">0</div>
+              <div class="dist-stat-label">Data loss incidents. Ever.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dist-concepts-grid">
+          <div class="dist-concept-card reveal stagger-1" style="--card-accent:var(--orange)">
+            <div class="dist-concept-icon">⚙️</div>
+            <div class="dist-concept-name">WORKFLOW ORCHESTRATION</div>
+            <div class="dist-concept-desc">Multi-tenant Temporal platform executing 40M+ workflows/day. Saga-based compensation, distributed retry, fault-tolerant execution, zero data loss.</div>
+            <div class="dist-concept-tags"><span class="dist-tag">Temporal</span><span class="dist-tag">Go</span><span class="dist-tag">Java</span><span class="dist-tag">Saga Pattern</span></div>
+          </div>
+          <div class="dist-concept-card reveal stagger-2" style="--card-accent:var(--yellow)">
+            <div class="dist-concept-icon">⚡</div>
+            <div class="dist-concept-name">HIGH-THROUGHPUT EVENT SYSTEMS</div>
+            <div class="dist-concept-desc">ANS notification platform — 30K req/sec baseline, 87K peaks, P99 &lt; 20ms. Idempotent processing with AWS SNS/SQS fan-out at enterprise IoT scale.</div>
+            <div class="dist-concept-tags"><span class="dist-tag">AWS SNS/SQS</span><span class="dist-tag">Idempotency</span><span class="dist-tag">P99 &lt;20ms</span></div>
+          </div>
+          <div class="dist-concept-card reveal stagger-3" style="--card-accent:var(--blue)">
+            <div class="dist-concept-icon">🔄</div>
+            <div class="dist-concept-name">FAULT TOLERANCE & RESILIENCE</div>
+            <div class="dist-concept-desc">Circuit breakers, rate limiting, distributed tracing, automatic recovery. Systems built to fail gracefully and recover without human intervention.</div>
+            <div class="dist-concept-tags"><span class="dist-tag">Circuit Breakers</span><span class="dist-tag">Rate Limiting</span><span class="dist-tag">OpenTelemetry</span></div>
+          </div>
+          <div class="dist-concept-card reveal stagger-4" style="--card-accent:var(--green)">
+            <div class="dist-concept-icon">☁️</div>
+            <div class="dist-concept-name">CLOUD-NATIVE & KUBERNETES</div>
+            <div class="dist-concept-desc">Zero-config Spring Boot framework adopted by 250+ microservices across 20+ teams. K8s, Docker, CI/CD with Harbor and SonarQube baked in.</div>
+            <div class="dist-concept-tags"><span class="dist-tag">Kubernetes</span><span class="dist-tag">AWS</span><span class="dist-tag">Docker</span><span class="dist-tag">Spring Boot</span></div>
+          </div>
+          <div class="dist-concept-card reveal stagger-5" style="--card-accent:var(--purple)">
+            <div class="dist-concept-icon">📨</div>
+            <div class="dist-concept-name">MESSAGING & STREAMING</div>
+            <div class="dist-concept-desc">LETS event-processing platform: 25K+ req/sec, declarative routing, cuts integration from 3 days to 2 hours. Kafka, RabbitMQ, Redis Pub/Sub.</div>
+            <div class="dist-concept-tags"><span class="dist-tag">Kafka</span><span class="dist-tag">RabbitMQ</span><span class="dist-tag">Redis</span><span class="dist-tag">AWS SQS</span></div>
+          </div>
+          <div class="dist-concept-card reveal stagger-6" style="--card-accent:#FF4545">
+            <div class="dist-concept-icon">🔭</div>
+            <div class="dist-concept-name">OBSERVABILITY AT SCALE</div>
+            <div class="dist-concept-desc">Splunk APM + Datadog distributed tracing across 15+ microservices. SLI/SLO frameworks, automated alerting, MTTD reduced by 50%.</div>
+            <div class="dist-concept-tags"><span class="dist-tag">Splunk APM</span><span class="dist-tag">Datadog</span><span class="dist-tag">SLI/SLO</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 4 — LIVE OPS DASHBOARD
+    =============================== -->
+    <section id="zone-live-ops">
+      <div class="live-ops-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 04 — LIVE OPERATIONS</div>
+          <h2 class="section-title">Systems Running <span>Right Now</span></h2>
+          <p class="section-subtitle">A simulated view of the production infrastructure Sidhant built and operates at HP Inc.</p>
+        </div>
+
+        <div class="ops-grid reveal">
+          <!-- Line Graph -->
+          <div class="ops-card">
+            <div class="ops-card-label">
+              <span class="ops-live-dot"></span>
+              WORKFLOWS / DAY — LIVE COUNTER
+            </div>
+            <canvas id="ops-graph" width="500" height="140"></canvas>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div>
+                <div class="ops-metric-big" id="ops-workflow-count">40,000,000</div>
+                <div class="ops-metric-label">workflows processed today</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-family:var(--font-mono);font-size:10px;color:var(--green);">● HEALTHY</div>
+                <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:3px;">99.9% completion rate</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Microservices Map -->
+          <div class="ops-card">
+            <div class="ops-card-label">
+              <span class="ops-live-dot"></span>
+              MICROSERVICES TOPOLOGY
+            </div>
+            <div class="svc-map-wrap">
+              <svg class="svc-map-svg" viewBox="0 0 520 210">
+                <!-- Connection lines first (behind nodes) -->
+                <line class="svc-line" x1="260" y1="30" x2="140" y2="90"/>
+                <line class="svc-line" x1="260" y1="30" x2="260" y2="90"/>
+                <line class="svc-line" x1="260" y1="30" x2="380" y2="90"/>
+                <line class="svc-line" x1="140" y1="90" x2="80" y2="155"/>
+                <line class="svc-line" x1="140" y1="90" x2="200" y2="155"/>
+                <line class="svc-line" x1="260" y1="90" x2="260" y2="155"/>
+                <line class="svc-line" x1="380" y1="90" x2="320" y2="155"/>
+                <line class="svc-line" x1="380" y1="90" x2="440" y2="155"/>
+                <!-- Nodes -->
+                <g class="svc-node" transform="translate(260,30)">
+                  <circle r="26" fill="rgba(255,107,0,0.2)" stroke="#FF6B00" stroke-width="1.5"/>
+                  <circle r="5" class="svc-dot" fill="#FF6B00"/>
+                  <text dy="45" class="svc-label" style="fill:#FF9340">API GW</text>
+                </g>
+                <g class="svc-node" transform="translate(140,90)">
+                  <circle r="22" fill="rgba(78,168,255,0.2)" stroke="#4EA8FF" stroke-width="1.5"/>
+                  <circle r="4" class="svc-dot"/>
+                  <text dy="38" class="svc-label">Temporal</text>
+                </g>
+                <g class="svc-node" transform="translate(260,90)">
+                  <circle r="22" fill="rgba(78,168,255,0.2)" stroke="#4EA8FF" stroke-width="1.5"/>
+                  <circle r="4" class="svc-dot"/>
+                  <text dy="38" class="svc-label">Spring FW</text>
+                </g>
+                <g class="svc-node" transform="translate(380,90)">
+                  <circle r="22" fill="rgba(78,168,255,0.2)" stroke="#4EA8FF" stroke-width="1.5"/>
+                  <circle r="4" class="svc-dot"/>
+                  <text dy="38" class="svc-label">ANS</text>
+                </g>
+                <g class="svc-node" transform="translate(80,155)">
+                  <circle r="18" fill="rgba(192,132,252,0.2)" stroke="#C084FC" stroke-width="1.5"/>
+                  <circle r="3" class="svc-dot" fill="#C084FC"/>
+                  <text dy="32" class="svc-label" style="fill:#C084FC">Zigflow</text>
+                </g>
+                <g class="svc-node" transform="translate(200,155)">
+                  <circle r="18" fill="rgba(192,132,252,0.2)" stroke="#C084FC" stroke-width="1.5"/>
+                  <circle r="3" class="svc-dot" fill="#C084FC"/>
+                  <text dy="32" class="svc-label" style="fill:#C084FC">LETS</text>
+                </g>
+                <g class="svc-node" transform="translate(260,155)">
+                  <circle r="18" fill="rgba(255,215,0,0.2)" stroke="#FFD700" stroke-width="1.5"/>
+                  <circle r="3" class="svc-dot" fill="#FFD700"/>
+                  <text dy="32" class="svc-label" style="fill:#FFD700">Redis</text>
+                </g>
+                <g class="svc-node" transform="translate(320,155)">
+                  <circle r="18" fill="rgba(255,69,69,0.2)" stroke="#FF4545" stroke-width="1.5"/>
+                  <circle r="3" class="svc-dot" fill="#FF4545"/>
+                  <text dy="32" class="svc-label" style="fill:#FF6B6B">Kafka</text>
+                </g>
+                <g class="svc-node" transform="translate(440,155)">
+                  <circle r="18" fill="rgba(0,232,135,0.2)" stroke="#00E887" stroke-width="1.5"/>
+                  <circle r="3" class="svc-dot"/>
+                  <text dy="32" class="svc-label" style="fill:#00E887">Datadog</text>
+                </g>
+              </svg>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:8px;text-align:center">
+              250+ services connected · All nodes healthy
+            </div>
+          </div>
+        </div>
+
+        <div class="ops-grid-row2 reveal">
+          <div class="ops-card">
+            <div class="ops-card-label"><span class="ops-live-dot"></span> SYSTEM UPTIME</div>
+            <div class="ops-metric-big" id="ops-uptime" style="font-size:18px;color:var(--green)">Computing...</div>
+            <div class="ops-metric-label">since Feb 2023 deployment · zero data loss</div>
+          </div>
+          <div class="ops-card">
+            <div class="ops-card-label"><span class="ops-live-dot"></span> PEAK THROUGHPUT</div>
+            <div class="ops-metric-big">87K<span style="font-size:14px;color:var(--text-secondary)">/sec</span></div>
+            <div class="ops-metric-label">ANS peak · P99 latency &lt; 20ms</div>
+          </div>
+          <div class="ops-card">
+            <div class="ops-card-label"><span class="ops-live-dot"></span> EVENT STREAM — LIVE</div>
+            <div id="ops-event-log"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 5 — CONSTRUCTION (EXPERIENCE)
+    =============================== -->
+    <section id="zone-experience">
+      <div class="experience-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 05 — CONSTRUCTION SITE</div>
+          <h2 class="section-title">What I've <span>Built</span></h2>
+        </div>
+
+        <div class="exp-card reveal" id="exp-hpinc">
+          <div class="exp-header">
+            <div class="exp-company-wrap">
+              <div class="exp-floor-label" style="cursor:pointer" title="Hidden relic!">🏗️ PENTHOUSE FLOOR — PRIMARY BUILD</div>
+              <div class="exp-company">HP Inc.</div>
+              <div class="exp-role">Software Engineer 2</div>
+            </div>
+            <div class="exp-meta">
+              <div class="exp-period">📅 Jul 2023 — Present</div>
+              <div class="exp-location">📍 Bengaluru, India</div>
+            </div>
+          </div>
+
+          <div class="exp-projects">
+            <div class="project-card" id="proj-temporal" data-badge="0">
+              <span class="project-icon">⚙️</span>
+              <div class="project-name">TEMPORAL ORCHESTRATION PLATFORM</div>
+              <div class="project-desc">Multi-tenant workflow orchestration (Go + Java) with saga-based compensation, distributed retry, and fault-tolerant execution. Zero data loss guarantee.</div>
+              <span class="project-stat">40M+ workflows/day · 99.9% completion rate</span>
+            </div>
+            <div class="project-card" id="proj-ans" data-badge="1">
+              <span class="project-icon">⚡</span>
+              <div class="project-name">ANS — ALERT NOTIFICATION SERVICE</div>
+              <div class="project-desc">High-throughput event-driven notification platform with idempotent processing and AWS SNS/SQS fan-out. Enterprise-scale IoT workloads.</div>
+              <span class="project-stat">87K req/sec peak · P99 &lt; 20ms</span>
+            </div>
+            <div class="project-card" id="proj-framework" data-badge="2">
+              <span class="project-icon">🏗️</span>
+              <div class="project-name">SPRING BOOT PLATFORM FRAMEWORK</div>
+              <div class="project-desc">Zero-config framework with auth, observability, resilience, and feature management. Adopted across 250+ microservices and 20+ teams.</div>
+              <span class="project-stat">250+ services · 7x faster onboarding</span>
+            </div>
+            <div class="project-card">
+              <span class="project-icon">🔄</span>
+              <div class="project-name">LETS — EVENT PROCESSING PLATFORM</div>
+              <div class="project-desc">Distributed event-processing with declarative routing, enrichment, and caching. Reduced integration effort from 3 days to under 2 hours.</div>
+              <span class="project-stat">25K+ req/sec · 36x faster integration</span>
+            </div>
+            <div class="project-card" id="proj-zigflow">
+              <span class="project-icon">🌊</span>
+              <div class="project-name">ZIGFLOW — CNCF WORKFLOW ENGINE</div>
+              <div class="project-desc">CNCF Serverless Workflow compliant engine — declare entire workflows via YAML specs. Reduced workflow deployment effort by 65%.</div>
+              <span class="project-stat">65% less deployment effort</span>
+            </div>
+            <div class="project-card" id="proj-security" data-badge="3">
+              <span class="project-icon">🛡️</span>
+              <div class="project-name">SECURITY COMPLIANCE FRAMEWORK</div>
+              <div class="project-desc">Automated Harbor, Trivy, SonarQube integration in CI/CD. Reduced vulnerability remediation time by 89%, automated 1,000+ findings/quarter.</div>
+              <span class="project-stat">89% faster remediation · 1K+ findings/qtr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card intern reveal stagger-2">
+          <div class="exp-header">
+            <div class="exp-company-wrap">
+              <div class="exp-floor-label">🔩 GROUND FLOOR — ORIGIN STORY</div>
+              <div class="exp-company">HP Inc.</div>
+              <div class="exp-role">R&amp;D Software Engineering Intern</div>
+            </div>
+            <div class="exp-meta">
+              <div class="exp-period">📅 Feb 2023 — Jul 2023</div>
+              <div class="exp-location">📍 Bengaluru, India</div>
+            </div>
+          </div>
+          <div class="exp-projects">
+            <div class="project-card">
+              <span class="project-icon">🔭</span>
+              <div class="project-name">DISTRIBUTED TRACING — 15+ SERVICES</div>
+              <div class="project-desc">End-to-end distributed tracing using Splunk APM across 15+ microservices — MTTD production issues down 50%.</div>
+              <span class="project-stat">50% faster detection · 15+ services</span>
+            </div>
+            <div class="project-card">
+              <span class="project-icon">📊</span>
+              <div class="project-name">OBSERVABILITY AUTOMATION</div>
+              <div class="project-desc">Automated alert provisioning and dashboards via Splunk REST APIs across 10+ services, eliminating 35% of manual setup effort.</div>
+              <span class="project-stat">35% manual effort eliminated</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card edu-card reveal stagger-3">
+          <div class="exp-header">
+            <div class="exp-company-wrap">
+              <div class="exp-floor-label">🎓 FOUNDATION — WHERE IT STARTED</div>
+              <div class="exp-company">SRM Institute of Science &amp; Technology</div>
+              <div class="exp-role">B.Tech — Computer Science &amp; Engineering</div>
+            </div>
+            <div class="exp-meta">
+              <div class="exp-period">📅 2019 — 2023</div>
+              <div class="exp-period" style="color:var(--yellow);font-weight:700;font-family:var(--font-heading);">CGPA: 9.46 / 10.0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 6 — BOSS BATTLE
+    =============================== -->
+    <section id="zone-boss-battle">
+      <div class="boss-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 06 — BOSS BATTLE</div>
+          <h2 class="section-title">Fight the <span>Production Bug</span></h2>
+          <p class="section-subtitle">A wild Production Incident has appeared! Deploy Sidhant's tools to defeat it.</p>
+        </div>
+
+        <!-- Intro screen -->
+        <div id="boss-intro">
+          <span class="boss-intro-icon">🐛</span>
+          <div class="boss-intro-title">⚠️ PRODUCTION INCIDENT DETECTED</div>
+          <div class="boss-intro-desc">
+            A critical bug has escaped into production! It's consuming resources, throwing exceptions,
+            and threatening the 40M workflows/day SLA. Sidhant must deploy his arsenal to defeat it.
+            <br/><br/>
+            You have <strong>90 seconds</strong> before the incident escalates to Sev-1.
+            Choose your weapons wisely!
+          </div>
+          <button class="btn btn-primary" id="boss-start-btn" style="font-size:16px;padding:16px 36px">
+            🔨 START THE FIGHT
+          </button>
+        </div>
+
+        <!-- Arena (hidden until started) -->
+        <div id="boss-arena">
+          <!-- HUD row -->
+          <div class="boss-hud">
+            <div class="boss-hud-item">
+              <div class="boss-hud-label">🏗️ SIDHANT HP</div>
+              <div class="hp-bar-track">
+                <div class="hp-bar-fill" id="player-hp-bar"></div>
+              </div>
+              <div class="hp-text" id="player-hp-text">100 / 100</div>
+            </div>
+            <div class="boss-timer" id="boss-timer">1:30</div>
+            <div class="boss-hud-item">
+              <div class="boss-hud-label">🐛 BUG HP</div>
+              <div class="hp-bar-track">
+                <div class="hp-bar-fill" id="boss-hp-bar"></div>
+              </div>
+              <div class="hp-text" id="boss-hp-text">200 / 200</div>
+            </div>
+          </div>
+
+          <!-- Fighters -->
+          <div class="boss-fighters">
+            <div class="fighter" id="player-sprite-wrap">
+              <span id="player-sprite">🏗️</span>
+              <div class="fighter-name">SIDHANT</div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="fighter" id="boss-sprite-wrap" style="position:relative">
+              <span id="boss-sprite">🐛</span>
+              <div class="fighter-name">PROD BUG</div>
+            </div>
+          </div>
+
+          <!-- Weapons -->
+          <div class="boss-weapons">
+            <div class="weapon-btn" id="weapon-java">
+              <span class="weapon-emoji">☕</span>
+              <span class="weapon-name">JAVA</span>
+              <span class="weapon-dmg">15–25 DMG</span>
+            </div>
+            <div class="weapon-btn" id="weapon-go">
+              <span class="weapon-emoji">🐹</span>
+              <span class="weapon-name">GO</span>
+              <span class="weapon-dmg">20–30 DMG</span>
+            </div>
+            <div class="weapon-btn" id="weapon-temporal">
+              <span class="weapon-emoji">⏱️</span>
+              <span class="weapon-name">TEMPORAL</span>
+              <span class="weapon-dmg">35–45 DMG</span>
+            </div>
+            <div class="weapon-btn" id="weapon-k8s">
+              <span class="weapon-emoji">☸️</span>
+              <span class="weapon-name">KUBERNETES</span>
+              <span class="weapon-dmg">40–50 DMG</span>
+            </div>
+            <div class="weapon-btn" id="weapon-kafka">
+              <span class="weapon-emoji">🔥</span>
+              <span class="weapon-name">KAFKA</span>
+              <span class="weapon-dmg">25–35 DMG</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Win screen -->
+        <div id="boss-win">
+          <div class="end-title">🏆 BUG DEFEATED!</div>
+          <div class="end-desc">
+            Sidhant deployed the full arsenal and crushed the production incident!
+            Temporal saga-compensation auto-rolled back side effects. All 40M workflows resumed.
+            <br/><br/>
+            <strong>Achievement Unlocked: 🐛 Bug Slayer</strong>
+          </div>
+          <button class="btn btn-primary" onclick="document.getElementById('boss-intro').style.display='block'; document.getElementById('boss-win').style.display='none';">
+            🔄 FIGHT AGAIN
+          </button>
+        </div>
+
+        <!-- Lose screen -->
+        <div id="boss-lose">
+          <div class="end-title">💀 INCIDENT ESCALATED</div>
+          <div class="end-desc">
+            The bug survived long enough to escalate to Sev-1. The on-call engineer (also Sidhant) is being paged...
+            <br/><br/>
+            In real life, Sidhant would never let this happen. Auto-scaling + Temporal retry would kick in.
+          </div>
+          <button class="btn btn-ghost" onclick="document.getElementById('boss-intro').style.display='block'; document.getElementById('boss-lose').style.display='none';">
+            🔄 TRY AGAIN
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 7 — TOOLBOX (SKILLS)
+    =============================== -->
+    <section id="zone-skills">
+      <div class="toolbox-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 07 — THE TOOLBOX</div>
+          <h2 class="section-title">My <span>Arsenal</span></h2>
+          <p class="section-subtitle">Every tool below has been used in production at scale. Click drawers to open.</p>
+        </div>
+
+        <div class="toolbox-chassis reveal">
+          <div class="toolbox-handle">
+            <div class="toolbox-handle-label">🧰 SIDHANT'S TOOLBOX — v3.0 PRODUCTION</div>
+            <div class="toolbox-handle-lights">
+              <div class="toolbox-light red"></div>
+              <div class="toolbox-light yellow"></div>
+              <div class="toolbox-light green"></div>
+            </div>
+          </div>
+          <div class="toolbox-drawers" id="toolbox-drawers">
+            <div class="tool-drawer open" data-drawer-id="lang">
+              <div class="drawer-header"><span class="drawer-icon">🔨</span><span class="drawer-name">LANGUAGES</span><span class="drawer-count">5 tools</span><span class="drawer-arrow">▲</span></div>
+              <div class="drawer-body">
+                <div class="drawer-tools">
+                  <div class="tool-chip highlight-chip">☕ Java<span class="chip-dots"><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span></span></div>
+                  <div class="tool-chip highlight-chip">🐹 Go<span class="chip-dots"><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot empty"></span></span></div>
+                  <div class="tool-chip">🐍 Python<span class="chip-dots"><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot empty"></span><span class="chip-dot empty"></span></span></div>
+                  <div class="tool-chip">🌐 JavaScript<span class="chip-dots"><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot empty"></span><span class="chip-dot empty"></span></span></div>
+                  <div class="tool-chip">🗃️ SQL<span class="chip-dots"><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot"></span><span class="chip-dot empty"></span></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-drawer" data-drawer-id="backend">
+              <div class="drawer-header"><span class="drawer-icon">⚙️</span><span class="drawer-name">BACKEND &amp; DISTRIBUTED SYSTEMS</span><span class="drawer-count">9 tools</span><span class="drawer-arrow">▼</span></div>
+              <div class="drawer-body">
+                <div class="drawer-tools">
+                  <div class="tool-chip highlight-chip">⏱️ Temporal</div>
+                  <div class="tool-chip highlight-chip">🍃 Spring Boot</div>
+                  <div class="tool-chip highlight-chip">🔌 gRPC</div>
+                  <div class="tool-chip">🌐 REST APIs</div>
+                  <div class="tool-chip">🏗️ Microservices</div>
+                  <div class="tool-chip">🔄 Saga Pattern</div>
+                  <div class="tool-chip">🔒 Idempotency</div>
+                  <div class="tool-chip">⚡ Circuit Breakers</div>
+                  <div class="tool-chip">📈 Rate Limiting</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-drawer" data-drawer-id="infra">
+              <div class="drawer-header"><span class="drawer-icon">☁️</span><span class="drawer-name">CLOUD &amp; DEVOPS</span><span class="drawer-count">8 tools</span><span class="drawer-arrow">▼</span></div>
+              <div class="drawer-body">
+                <div class="drawer-tools">
+                  <div class="tool-chip highlight-chip">☁️ AWS</div>
+                  <div class="tool-chip highlight-chip">☸️ Kubernetes</div>
+                  <div class="tool-chip highlight-chip">🐳 Docker</div>
+                  <div class="tool-chip">🔄 CI/CD</div>
+                  <div class="tool-chip">🔬 SonarQube</div>
+                  <div class="tool-chip">⚓ Harbor</div>
+                  <div class="tool-chip">🛡️ Trivy</div>
+                  <div class="tool-chip">📦 Nexus</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-drawer" data-drawer-id="messaging">
+              <div class="drawer-header"><span class="drawer-icon">⚡</span><span class="drawer-name">MESSAGING &amp; STREAMING</span><span class="drawer-count">5 tools</span><span class="drawer-arrow">▼</span></div>
+              <div class="drawer-body">
+                <div class="drawer-tools">
+                  <div class="tool-chip highlight-chip">🔥 Apache Kafka</div>
+                  <div class="tool-chip">🐇 RabbitMQ</div>
+                  <div class="tool-chip">📢 AWS SNS</div>
+                  <div class="tool-chip">📬 AWS SQS</div>
+                  <div class="tool-chip">⚡ Redis Pub/Sub</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-drawer" data-drawer-id="databases">
+              <div class="drawer-header"><span class="drawer-icon">🗄️</span><span class="drawer-name">DATABASES &amp; CACHING</span><span class="drawer-count">3 tools</span><span class="drawer-arrow">▼</span></div>
+              <div class="drawer-body">
+                <div class="drawer-tools">
+                  <div class="tool-chip">🍃 MongoDB</div>
+                  <div class="tool-chip">🐘 PostgreSQL</div>
+                  <div class="tool-chip highlight-chip">⚡ Redis</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-drawer" data-drawer-id="observability">
+              <div class="drawer-header"><span class="drawer-icon">🔭</span><span class="drawer-name">OBSERVABILITY &amp; MONITORING</span><span class="drawer-count">5 tools</span><span class="drawer-arrow">▼</span></div>
+              <div class="drawer-body">
+                <div class="drawer-tools">
+                  <div class="tool-chip highlight-chip">📊 Splunk APM</div>
+                  <div class="tool-chip highlight-chip">🐶 Datadog</div>
+                  <div class="tool-chip">🔍 OpenTelemetry</div>
+                  <div class="tool-chip">📈 SLI / SLO Design</div>
+                  <div class="tool-chip">🚨 Distributed Alerting</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-drawer" data-drawer-id="ai">
+              <div class="drawer-header"><span class="drawer-icon">🤖</span><span class="drawer-name">AI ENGINEERING</span><span class="drawer-count">6 tools</span><span class="drawer-arrow">▼</span></div>
+              <div class="drawer-body">
+                <div class="drawer-tools">
+                  <div class="tool-chip">🌱 Spring AI</div>
+                  <div class="tool-chip">🔗 LangChain4j</div>
+                  <div class="tool-chip">🔌 MCP Protocol</div>
+                  <div class="tool-chip">🦙 Ollama</div>
+                  <div class="tool-chip">💬 Prompt Engineering</div>
+                  <div class="tool-chip">🛠️ Tool Calling</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 8 — INTERACTIVE TERMINAL
+    =============================== -->
+    <section id="zone-terminal">
+      <div class="terminal-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 08 — TERMINAL</div>
+          <h2 class="section-title">Query the <span>Engineer</span></h2>
+          <p class="section-subtitle">Type commands to explore Sidhant's profile like a real API. Try: <code style="color:var(--yellow);font-family:var(--font-mono)">help</code> · <code style="color:var(--yellow);font-family:var(--font-mono)">stats</code> · <code style="color:var(--yellow);font-family:var(--font-mono)">sudo hire sidhant</code></p>
+        </div>
+
+        <div id="terminal-window">
+          <div class="terminal-titlebar">
+            <div class="terminal-dot red"></div>
+            <div class="terminal-dot yellow"></div>
+            <div class="terminal-dot green"></div>
+            <div class="terminal-title">sidhant@build-zone:~ — bash</div>
+          </div>
+          <div id="terminal-output"></div>
+          <div class="terminal-input-row">
+            <span class="terminal-prompt-label">sidhant@build-zone:~$</span>
+            <input type="text" id="terminal-input" placeholder="type a command..." autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="terminal-hint">
+            💡 Try: help · whoami · skills · experience · stats · git log · sudo hire sidhant · easter
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 9 — TROPHY ROOM
+    =============================== -->
+    <section id="zone-trophies">
+      <div class="trophies-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 09 — TROPHY ROOM</div>
+          <h2 class="section-title">Numbers That <span>Matter</span></h2>
+          <p class="section-subtitle">Every metric below is from production systems at HP Inc — not estimates.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card reveal stagger-1">
+            <span class="stat-card-icon">⚙️</span>
+            <div class="stat-card-number" data-count="40" data-suffix="M+" data-format="default">0</div>
+            <div class="stat-card-label">Workflows Per Day</div>
+            <div class="stat-card-desc">Temporal platform with 99.9% completion rate and zero data loss across all mission-critical processes.</div>
+          </div>
+          <div class="stat-card reveal stagger-2">
+            <span class="stat-card-icon">⚡</span>
+            <div class="stat-card-number" data-count="87" data-suffix="K/s" data-format="default">0</div>
+            <div class="stat-card-label">Peak Requests Per Second</div>
+            <div class="stat-card-desc">ANS sustaining 30K baseline, spiking to 87K req/sec with P99 latency under 20ms.</div>
+          </div>
+          <div class="stat-card reveal stagger-3">
+            <span class="stat-card-icon">🏗️</span>
+            <div class="stat-card-number" data-count="250" data-suffix="+" data-format="default">0</div>
+            <div class="stat-card-label">Microservices Powered</div>
+            <div class="stat-card-desc">Spring Boot platform framework adopted across 20+ engineering teams at HP Inc globally.</div>
+          </div>
+          <div class="stat-card reveal stagger-4">
+            <span class="stat-card-icon">🛡️</span>
+            <div class="stat-card-number" data-count="99.9" data-suffix="%" data-format="decimal">0</div>
+            <div class="stat-card-label">Workflow Completion Rate</div>
+            <div class="stat-card-desc">Fault-tolerant execution with saga-based compensation, distributed retry, and auto-recovery.</div>
+          </div>
+          <div class="stat-card reveal stagger-5">
+            <span class="stat-card-icon">🔐</span>
+            <div class="stat-card-number" data-count="89" data-suffix="%" data-format="default">0</div>
+            <div class="stat-card-label">Faster Vuln Remediation</div>
+            <div class="stat-card-desc">Security automation via Harbor, Trivy &amp; SonarQube integrating directly into CI/CD pipelines.</div>
+          </div>
+          <div class="stat-card reveal stagger-6">
+            <span class="stat-card-icon">⏱️</span>
+            <div class="stat-card-number" data-count="7" data-suffix="x" data-format="default">0</div>
+            <div class="stat-card-label">Faster Service Onboarding</div>
+            <div class="stat-card-desc">Platform framework reduced new service onboarding from 7 days to 1 day across the org.</div>
+          </div>
+        </div>
+
+        <!-- Achievement Wall — 9 badges -->
+        <div class="badges-section reveal">
+          <div class="badges-title">// ACHIEVEMENTS — UNLOCK BY EXPLORING</div>
+          <div class="badges-shelf" style="grid-template-columns:repeat(9,1fr);max-width:900px">
+            <div class="badge-card" id="full-badge-0"><span class="badge-emoji">⚙️</span><div class="badge-name">Workflow Wizard</div><div class="badge-status" id="badge-0-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-1"><span class="badge-emoji">⚡</span><div class="badge-name">Throughput Beast</div><div class="badge-status" id="badge-1-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-2"><span class="badge-emoji">🛡️</span><div class="badge-name">Zero Downtime</div><div class="badge-status" id="badge-2-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-3"><span class="badge-emoji">🏛️</span><div class="badge-name">Sys Architect</div><div class="badge-status" id="badge-3-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-4"><span class="badge-emoji">🤖</span><div class="badge-name">AI Engineer</div><div class="badge-status" id="badge-4-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-5"><span class="badge-emoji">🗺️</span><div class="badge-name">Full Explorer</div><div class="badge-status" id="badge-5-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-6"><span class="badge-emoji">🐛</span><div class="badge-name">Bug Slayer</div><div class="badge-status" id="badge-6-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-7"><span class="badge-emoji">🔍</span><div class="badge-name">Relic Hunter</div><div class="badge-status" id="badge-7-lock">🔒</div></div>
+            <div class="badge-card" id="full-badge-8"><span class="badge-emoji">🕹️</span><div class="badge-name">Retro Gamer</div><div class="badge-status" id="badge-8-lock">🔒</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         ZONE 10 — CONTACT
+    =============================== -->
+    <section id="zone-contact">
+      <div class="contact-container">
+        <div class="section-header reveal">
+          <div class="section-zone-label">// ZONE 10 — SITE OFFICE</div>
+          <h2 class="section-title">Drop a <span>Blueprint</span></h2>
+          <p class="section-subtitle">Got a system that needs building at scale? I'd love to hear about it.</p>
+        </div>
+
+        <div class="work-order reveal">
+          <div class="work-order-header">
+            <div class="work-order-title">📋 WORK ORDER FORM</div>
+            <div class="work-order-num">WO #2025-SS · BUILD ZONE</div>
+          </div>
+          <div class="work-order-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">YOUR NAME</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="Jane Recruiter" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">YOUR EMAIL</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="jane@company.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-company">COMPANY</label>
+              <input type="text" id="contact-company" class="form-input" placeholder="Your Company" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-msg">WHAT DO YOU WANT TO BUILD?</label>
+              <textarea id="contact-msg" class="form-textarea" placeholder="Tell me about the role, the scale, the challenge..."></textarea>
+            </div>
+          </div>
+          <div class="work-order-footer">
+            <div class="social-links">
+              <a href="https://linkedin.com/in/sidsum53" target="_blank" class="social-link" title="LinkedIn">💼</a>
+              <a href="https://github.com/sidsum53" target="_blank" class="social-link" title="GitHub">🐙</a>
+              <a href="mailto:sidsum53@gmail.com" class="social-link" title="Email">📧</a>
+              <a href="Sidhant_Suman_SDE_2_CV.pdf" download class="social-link" title="Download CV">📋</a>
+            </div>
+            <button class="btn btn-primary" id="submit-btn" onclick="submitWorkOrder()">
+              📨 SUBMIT WORK ORDER
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>Built with ❤️ &amp; ☕ by <span>SIDHANT SUMAN</span> · SDE-2 @ HP Inc · sidsum53@gmail.com</div>
+    <div style="margin-top:6px;font-size:9px;opacity:0.35;">
+      ↑↑↓↓←→←→BA · Click Bob · Find 12 relics · Beat the boss · Try terminal: sudo hire sidhant
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js?v=4"></script>
+  <script src="gamification.js?v=4"></script>
+
+</body>
+</html>
